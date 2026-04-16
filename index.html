@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АКТИВ НА МАКСИМУМ — Мегагайд TikTok + YouTube 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080f;
+  --bg2: #0d0d18;
+  --panel: #111122;
+  --card: #161628;
+  --border: #222240;
+  --tt-pink: #ff2d55;
+  --tt-cyan: #25f4ee;
+  --yt-red: #ff0000;
+  --yt-dark: #c00000;
+  --gold: #ffd700;
+  --gold2: #ffec6e;
+  --green: #00d084;
+  --purple: #7c3aed;
+  --purple2: #a855f7;
+  --text: #e0e0f0;
+  --muted: #6060a0;
+  --font-h: 'Unbounded', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-b);
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ANIMATED GRADIENT BG */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 10%, rgba(255,45,85,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(37,244,238,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,58,237,0.04) 0%, transparent 60%);
+  pointer-events:none; z-index:0;
+}
+
+.reading-bar {
+  position:fixed; top:0; left:0; height:3px;
+  background:linear-gradient(90deg, var(--tt-pink), var(--tt-cyan), var(--gold));
+  z-index:9999; width:0%;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position:relative; overflow:hidden;
+  min-height:560px;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center; padding:4rem 2rem 3rem;
+  border-bottom:1px solid var(--border);
+}
+
+/* Grid background */
+.hero-grid {
+  position:absolute; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(37,244,238,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,244,238,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+}
+
+/* Floating orbs */
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(60px); z-index:0; pointer-events:none;
+  animation:orb-pulse 6s ease-in-out infinite;
+}
+@keyframes orb-pulse { 0%,100%{opacity:0.3;transform:scale(1);} 50%{opacity:0.6;transform:scale(1.1);} }
+
+.hero-badge {
+  font-family:var(--font-m); font-size:11px;
+  color:var(--tt-cyan); letter-spacing:0.2em; text-transform:uppercase;
+  background:rgba(37,244,238,0.08);
+  border:1px solid rgba(37,244,238,0.2);
+  padding:5px 16px; border-radius:999px;
+  margin-bottom:1.5rem;
+  position:relative; z-index:1;
+  display:inline-flex; align-items:center; gap:8px;
+}
+
+.live-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--tt-cyan);
+  animation:blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+.hero h1 {
+  font-family:var(--font-h);
+  font-size:clamp(1.8rem, 5.5vw, 4rem);
+  font-weight:900;
+  color:#fff;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  position:relative; z-index:1;
+  margin-bottom:1rem;
+}
+
+.hero h1 .g1 { color:var(--tt-pink); }
+.hero h1 .g2 { color:var(--tt-cyan); }
+.hero h1 .g3 {
+  background:linear-gradient(90deg, var(--gold), var(--gold2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-desc {
+  font-size:15px; color:var(--muted);
+  max-width:560px; margin:0 auto 2rem;
+  position:relative; z-index:1; line-height:1.6;
+}
+
+.hero-pills {
+  display:flex; gap:8px; flex-wrap:wrap;
+  justify-content:center; margin-bottom:2rem;
+  position:relative; z-index:1;
+}
+
+.pill {
+  font-size:12px; font-weight:600;
+  padding:5px 14px; border-radius:999px;
+  border:1px solid; display:flex; align-items:center; gap:5px;
+}
+
+.pill-tt { border-color:var(--tt-pink); color:var(--tt-pink); background:rgba(255,45,85,0.08); }
+.pill-yt { border-color:var(--yt-red); color:var(--yt-red); background:rgba(255,0,0,0.08); }
+.pill-g  { border-color:var(--gold); color:var(--gold); background:rgba(255,215,0,0.08); }
+.pill-gr { border-color:var(--green); color:var(--green); background:rgba(0,208,132,0.08); }
+
+/* STATS BAR */
+.hero-stats {
+  display:flex; gap:0; position:relative; z-index:1;
+  border:1px solid var(--border);
+  background:rgba(17,17,34,0.8);
+  backdrop-filter:blur(10px);
+  overflow:hidden; border-radius:12px;
+  flex-wrap:wrap;
+}
+
+.hstat {
+  padding:0.85rem 1.5rem; text-align:center;
+  border-right:1px solid var(--border); flex:1; min-width:110px;
+}
+.hstat:last-child{border-right:none;}
+.hstat-val {
+  font-family:var(--font-h); font-size:1.4rem; font-weight:700;
+  display:block; line-height:1.1;
+}
+.hstat-label { font-size:10px; color:var(--muted); font-family:var(--font-m); margin-top:3px; letter-spacing:0.08em; display:block; }
+
+/* ===== LAYOUT ===== */
+.container { max-width:960px; margin:0 auto; padding:0 1.5rem; position:relative; z-index:1; }
+
+/* ===== TOC ===== */
+.toc {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px; padding:1.75rem;
+  margin:2rem 0;
+  position:relative; overflow:hidden;
+}
+
+.toc::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--tt-pink), var(--tt-cyan), var(--gold));
+}
+
+.toc-title {
+  font-family:var(--font-h); font-size:12px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--tt-cyan); margin-bottom:1rem;
+}
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 24px; }
+
+.toc a {
+  color:var(--muted); text-decoration:none; font-size:13px;
+  font-family:var(--font-m); transition:color 0.2s;
+  display:flex; align-items:center; gap:6px; padding:3px 0;
+}
+.toc a::before { content:'→'; font-size:11px; color:var(--tt-pink); }
+.toc a:hover { color:var(--gold2); }
+
+/* ===== SECTIONS ===== */
+.section { padding:2.5rem 0; border-bottom:1px solid rgba(34,34,64,0.6); }
+.section:last-child{border-bottom:none;}
+
+.section-header {
+  display:flex; align-items:center; gap:14px; margin-bottom:1.75rem;
+}
+
+.section-chip {
+  font-family:var(--font-m); font-size:10px;
+  padding:3px 10px; letter-spacing:0.1em; border-radius:4px;
+  flex-shrink:0; font-weight:500;
+}
+.chip-tt { background:rgba(255,45,85,0.15); color:var(--tt-pink); border:1px solid rgba(255,45,85,0.3); }
+.chip-yt { background:rgba(255,0,0,0.15); color:var(--yt-red); border:1px solid rgba(255,0,0,0.3); }
+.chip-all { background:rgba(255,215,0,0.1); color:var(--gold); border:1px solid rgba(255,215,0,0.3); }
+.chip-secrets { background:rgba(124,58,237,0.15); color:var(--purple2); border:1px solid rgba(124,58,237,0.3); }
+
+.section-title {
+  font-family:var(--font-h); font-size:clamp(1.2rem,3vw,1.8rem);
+  font-weight:700; color:#fff; letter-spacing:-0.01em; line-height:1.2;
+}
+
+p { margin-bottom:0.9rem; }
+strong { color:#fff; font-weight:600; }
+
+/* ===== ALERT CARDS ===== */
+.alert {
+  padding:1.1rem 1.4rem; border-radius:12px;
+  margin:1.25rem 0; border:1px solid;
+  position:relative; overflow:hidden;
+}
+
+.alert-label {
+  font-family:var(--font-h); font-size:11px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:5px;
+}
+
+.alert-danger  { background:rgba(255,45,85,0.07);   border-color:rgba(255,45,85,0.3); }
+.alert-danger  .alert-label { color:var(--tt-pink); }
+.alert-success { background:rgba(0,208,132,0.07);   border-color:rgba(0,208,132,0.3); }
+.alert-success .alert-label { color:var(--green); }
+.alert-gold    { background:rgba(255,215,0,0.07);   border-color:rgba(255,215,0,0.3); }
+.alert-gold    .alert-label { color:var(--gold2); }
+.alert-info    { background:rgba(37,244,238,0.05);  border-color:rgba(37,244,238,0.25); }
+.alert-info    .alert-label { color:var(--tt-cyan); }
+.alert-purple  { background:rgba(124,58,237,0.08);  border-color:rgba(124,58,237,0.3); }
+.alert-purple  .alert-label { color:var(--purple2); }
+.alert p { font-size:14px; margin-bottom:0; }
+
+/* ===== CARDS ===== */
+.cards-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px; margin:1.25rem 0;
+}
+
+.g-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:1.1rem;
+  transition:transform 0.2s, border-color 0.2s;
+  position:relative; overflow:hidden;
+}
+.g-card:hover { transform:translateY(-3px); }
+.g-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--tt-pink), var(--tt-cyan));
+}
+
+.g-card-icon { font-size:1.8rem; margin-bottom:6px; display:block; }
+.g-card-title { font-family:var(--font-h); font-size:12px; font-weight:700; color:#fff; margin-bottom:4px; letter-spacing:0.02em; }
+.g-card-val { font-family:var(--font-h); font-size:1.4rem; font-weight:900; color:var(--gold2); display:block; }
+.g-card-desc { font-size:12px; color:var(--muted); margin-top:3px; }
+
+/* ===== STEP BLOCKS ===== */
+.step-grid { display:grid; grid-template-columns:1fr; gap:10px; margin:1.25rem 0; }
+
+.step-block {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:1rem 1.1rem;
+  display:flex; gap:14px; align-items:flex-start;
+  transition:border-color 0.2s;
+}
+.step-block:hover { border-color:var(--tt-pink); }
+
+.step-num {
+  width:36px; height:36px;
+  background:linear-gradient(135deg, var(--tt-pink), #ff6b9d);
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-h); font-size:13px; font-weight:700; color:#fff;
+  flex-shrink:0;
+}
+
+.step-title {
+  font-family:var(--font-h); font-size:13px; font-weight:700;
+  color:#fff; margin-bottom:4px; letter-spacing:0.01em;
+}
+.step-desc { font-size:13px; color:var(--text); line-height:1.55; }
+
+/* ===== COMPARISON TABLE ===== */
+.comp-table {
+  width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:13px;
+}
+.comp-table th {
+  font-family:var(--font-h); font-size:11px; text-transform:uppercase;
+  letter-spacing:0.08em; padding:10px 14px; text-align:left;
+  background:var(--panel); color:var(--muted); border-bottom:2px solid var(--border);
+}
+.comp-table td { padding:10px 14px; border-bottom:1px solid rgba(34,34,64,0.4); }
+.comp-table tr:hover td { background:rgba(255,255,255,0.02); }
+.tag-green { color:var(--green); font-weight:600; font-family:var(--font-m); }
+.tag-red   { color:var(--tt-pink); font-family:var(--font-m); }
+.tag-gold  { color:var(--gold2); font-family:var(--font-m); }
+.tag-muted { color:var(--muted); font-family:var(--font-m); }
+
+/* ===== HOOK EXAMPLES ===== */
+.hooks-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:10px; margin:1.25rem 0;
+}
+
+.hook-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:1rem;
+  border-left:3px solid;
+}
+
+.hook-card-label {
+  font-family:var(--font-m); font-size:10px;
+  text-transform:uppercase; letter-spacing:0.1em;
+  margin-bottom:8px; display:block;
+}
+
+.hook-text {
+  font-size:13px; color:#fff; font-weight:500;
+  font-style:italic; line-height:1.5;
+}
+
+.hook-why {
+  font-size:11px; color:var(--muted); margin-top:6px;
+}
+
+/* ===== CHECKLIST ===== */
+.checklist { list-style:none; margin:1rem 0; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:7px 0; border-bottom:1px solid rgba(34,34,64,0.35);
+  font-size:13px;
+}
+.checklist li:last-child{border-bottom:none;}
+.check-ico {
+  width:20px; height:20px; border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; flex-shrink:0; margin-top:1px;
+}
+.ck-ok  { background:rgba(0,208,132,0.15); color:var(--green); border:1px solid rgba(0,208,132,0.3); }
+.ck-no  { background:rgba(255,45,85,0.15); color:var(--tt-pink); border:1px solid rgba(255,45,85,0.3); }
+.ck-tip { background:rgba(255,215,0,0.12); color:var(--gold); border:1px solid rgba(255,215,0,0.3); }
+
+/* ===== PLATFORM SPLIT ===== */
+.platform-split {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:1.25rem 0;
+}
+
+.plat-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+}
+
+.plat-header {
+  padding:0.75rem 1rem;
+  display:flex; align-items:center; gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.plat-header-tt { background:rgba(255,45,85,0.12); }
+.plat-header-yt { background:rgba(255,0,0,0.12); }
+.plat-logo { font-size:1.4rem; }
+.plat-name { font-family:var(--font-h); font-size:13px; font-weight:700; color:#fff; letter-spacing:0.03em; }
+.plat-body { padding:0.85rem 1rem; font-size:13px; }
+.plat-body p { margin-bottom:6px; }
+
+/* ===== FORMULA BOX ===== */
+.formula {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--tt-cyan);
+  padding:12px 16px;
+  font-family:var(--font-m); font-size:13px;
+  color:var(--tt-cyan); margin:1rem 0;
+  border-radius:0 8px 8px 0;
+}
+
+/* ===== HIGHLIGHT ===== */
+.hl   { color:var(--gold2); font-weight:600; }
+.hl-p { color:var(--tt-pink); font-weight:600; }
+.hl-c { color:var(--tt-cyan); font-weight:600; }
+.hl-g { color:var(--green); font-weight:600; }
+.hl-v { color:var(--purple2); font-weight:600; }
+
+/* ===== TIMELINE ===== */
+.timeline { margin:1.25rem 0; }
+.t-item {
+  display:flex; gap:14px; margin-bottom:1.1rem; position:relative;
+}
+.t-item:not(:last-child)::after {
+  content:''; position:absolute; left:17px; top:38px; bottom:-8px;
+  width:2px; background:linear-gradient(180deg, rgba(37,244,238,0.4), transparent);
+}
+.t-dot {
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(37,244,238,0.1); border:2px solid rgba(37,244,238,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; flex-shrink:0;
+}
+.t-title { font-family:var(--font-h); font-size:13px; font-weight:700; color:#fff; margin-bottom:3px; }
+.t-desc  { font-size:13px; color:var(--text); }
+
+/* ===== SECRET CARDS ===== */
+.secrets-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:10px; margin:1.25rem 0;
+}
+.secret-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:1rem 1.1rem;
+  transition:transform 0.2s;
+}
+.secret-card:hover{transform:translateY(-2px);}
+.secret-num {
+  font-family:var(--font-m); font-size:10px; color:var(--purple2);
+  margin-bottom:5px; display:flex; align-items:center; gap:5px;
+}
+.secret-num::before { content:'★'; font-size:11px; }
+.secret-title { font-family:var(--font-h); font-size:13px; color:#fff; margin-bottom:5px; font-weight:700; }
+.secret-text  { font-size:13px; color:var(--text); line-height:1.5; }
+
+/* ===== FOOTER ===== */
+.guide-footer {
+  background:var(--panel); border-top:1px solid var(--border);
+  padding:2.5rem 1.5rem; text-align:center; position:relative; z-index:1;
+  overflow:hidden;
+}
+
+.footer-logo {
+  font-family:var(--font-h); font-size:1.6rem; font-weight:900;
+  letter-spacing:-0.02em;
+  background:linear-gradient(90deg, var(--tt-pink), var(--tt-cyan), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; margin-bottom:0.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .hero h1 { font-size:1.8rem; }
+  .container{padding:0 1rem;}
+  .toc-grid{grid-template-columns:1fr;}
+  .platform-split{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;}
+  .hstat{border-right:none; border-bottom:1px solid var(--border);}
+  .hstat:last-child{border-bottom:none;}
+}
+
+.fade-in { opacity:0; transform:translateY(16px); transition:opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb" style="width:400px;height:400px;background:rgba(255,45,85,0.08);top:-100px;left:-100px;"></div>
+  <div class="orb" style="width:350px;height:350px;background:rgba(37,244,238,0.06);bottom:-80px;right:-80px;animation-delay:3s;"></div>
+
+  <div class="hero-badge"><span class="live-dot"></span> Актуально · Апрель 2026</div>
+
+  <h1>
+    🚀 АКТИВ НА<br>
+    <span class="g1">МАКСИ</span><span class="g2">МУМ</span> <span class="g3">📈</span>
+  </h1>
+
+  <p class="hero-desc">
+    Рабочая стратегия TikTok + YouTube Shorts + YouTube-канал с нуля до первых подписчиков, просмотров и дохода — без бюджета, без магии, только система.
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill pill-tt">🎵 TikTok</span>
+    <span class="pill pill-yt">▶ YouTube Shorts</span>
+    <span class="pill pill-yt">🎬 YouTube-канал</span>
+    <span class="pill pill-g">⚡ Алгоритмы 2026</span>
+    <span class="pill pill-gr">✅ Бесплатно</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat">
+      <span class="hstat-val" style="color:var(--tt-pink);">10</span>
+      <span class="hstat-label">Разделов</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val" style="color:var(--tt-cyan);">47</span>
+      <span class="hstat-label">Фишек и приёмов</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val" style="color:var(--gold2);">3</span>
+      <span class="hstat-label">Платформы</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val" style="color:var(--green);">0₽</span>
+      <span class="hstat-label">Бюджет</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="container">
+
+  <div class="toc" style="margin-top:2rem;">
+    <div class="toc-title">→ Содержание гайда</div>
+    <div class="toc-grid">
+      <a href="#algorithm">Как работает алгоритм 2026</a>
+      <a href="#account">Настройка аккаунта с нуля</a>
+      <a href="#hooks">Хуки и структура видео</a>
+      <a href="#hashtags">Хэштеги и SEO</a>
+      <a href="#tiktok-strategy">Стратегия TikTok</a>
+      <a href="#shorts-secret">YouTube Shorts — секретный метод</a>
+      <a href="#youtube-channel">Рост основного YouTube-канала</a>
+      <a href="#content-plan">Контент-план на 30 дней</a>
+      <a href="#mistakes">Подводные камни и ошибки</a>
+      <a href="#secrets">Секретные фишки топ-блогеров</a>
+    </div>
+  </div>
+
+  <!-- ===== S1: ALGORITHM ===== -->
+  <div class="section fade-in" id="algorithm">
+    <div class="section-header">
+      <span class="section-chip chip-all">01 · Алгоритм</span>
+      <h2 class="section-title">Как работает алгоритм в 2026 году</h2>
+    </div>
+
+    <p>В 2026 году алгоритмы TikTok и YouTube работают по одному принципу: <span class="hl">они измеряют не популярность, а интерес</span>. Не важно сколько у тебя подписчиков — важно как люди реагируют на твоё видео прямо сейчас.</p>
+
+    <div class="platform-split">
+      <div class="plat-card">
+        <div class="plat-header plat-header-tt">
+          <span class="plat-logo">🎵</span>
+          <span class="plat-name">TikTok — алгоритм</span>
+        </div>
+        <div class="plat-body">
+          <p>Алгоритм тестирует ролик <strong>на малой аудитории</strong> (~100–300 человек). Смотрит на реакцию. Если реакция хорошая — расширяет показы до 1000, потом до 10 000 и так далее по волнам.</p>
+          <p><strong>Ключевые сигналы (по убыванию важности):</strong><br>
+          🔴 Досмотры и повторы → 🟡 Комментарии → 🟡 Репосты → 🟢 Лайки</p>
+          <p>В 2026 году TikTok стал <strong>гораздо чувствительнее к первым 1–2 секундам</strong> — если зритель листает сразу, видео перестаёт продвигаться.</p>
+        </div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-header plat-header-yt">
+          <span class="plat-logo">▶</span>
+          <span class="plat-name">YouTube — алгоритм</span>
+        </div>
+        <div class="plat-body">
+          <p>YouTube тоже строит <strong>индивидуальную ленту</strong> под каждого зрителя. У тебя 10 подписчиков? Не важно — если видео цепляет, оно может набрать 500k просмотров.</p>
+          <p><strong>Ключевые сигналы:</strong><br>
+          🔴 Удержание аудитории (%) → 🔴 CTR превью → 🟡 Время просмотра → 🟢 Комментарии</p>
+          <p>Shorts работает <strong>отдельным алгоритмом</strong> от длинных видео. Главное — удержание в первые 3 секунды и зацикливание просмотра.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">⚡ Главный закон 2026</div>
+      <p>Алгоритм — это не "чёрный ящик". Он отвечает на один вопрос: <strong>"Люди смотрят это видео или листают дальше?"</strong> Если смотрят → алгоритм продвигает. Если листают → останавливает. Всё остальное — следствие этого простого факта.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="g-card">
+        <span class="g-card-icon">⏱️</span>
+        <div class="g-card-title">Первые секунды</div>
+        <div class="g-card-val" style="color:var(--tt-pink);">1–2 сек</div>
+        <div class="g-card-desc">90% успеха видео решается в первые 1–2 секунды — данные аналитики Later 2026</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">🔄</span>
+        <div class="g-card-title">Идеальная досмотрность</div>
+        <div class="g-card-val" style="color:var(--tt-cyan);">70%+</div>
+        <div class="g-card-desc">Видео с 70%+ досмотрами алгоритм считает отличным сигналом для расширения охвата</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">📏</span>
+        <div class="g-card-title">Длина Shorts/TikTok</div>
+        <div class="g-card-val" style="color:var(--green);">15–30 сек</div>
+        <div class="g-card-desc">Короткие видео досматривают чаще. 15 секунд — оптимум для повторных просмотров</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">📅</span>
+        <div class="g-card-title">Частота постинга</div>
+        <div class="g-card-val" style="color:var(--gold2);">1/день</div>
+        <div class="g-card-desc">Для нового аккаунта — 1 видео в день. Алгоритм любит стабильных авторов</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      Охваты = Качество крючка × Удержание × Частота публикаций × Релевантность теме
+    </div>
+  </div>
+
+  <!-- ===== S2: ACCOUNT SETUP ===== -->
+  <div class="section fade-in" id="account">
+    <div class="section-header">
+      <span class="section-chip chip-all">02 · Старт</span>
+      <h2 class="section-title">Настройка аккаунта с нуля</h2>
+    </div>
+
+    <p>Ошибка новичков — создавать аккаунт и сразу постить наугад. Нужно потратить 30 минут на правильную настройку — это удвоит эффективность каждого видео.</p>
+
+    <div class="alert alert-danger">
+      <div class="alert-label">🚫 Если у тебя уже есть старый аккаунт</div>
+      <p>Если на аккаунте было много разного контента, разные ниши, мало просмотров — <strong>создай новый</strong>. Алгоритм уже "знает" твой старый аккаунт и отнёс его в категорию неинтересных. Новый аккаунт — чистый лист и максимальные шансы попасть в рекомендации.</p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-block">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Выбери нишу — один аккаунт = одна тема</div>
+          <div class="step-desc">Алгоритм должен чётко понимать кому показывать твои видео. Если сегодня ты снимаешь про еду, а завтра про авто — алгоритм теряется. <strong>Одна ниша = чёткая аудитория = стабильный рост.</strong><br><br>
+          Хорошие ниши 2026: лайфхаки и советы, юмор/мемы, FinTech и деньги, фитнес, готовка, психология, обучение, бьюти, геймерский контент.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Оформи шапку профиля под нишу</div>
+          <div class="step-desc">Имя аккаунта — должно содержать <strong>ключевое слово из ниши</strong> (например: @советы_красоты, @деньги_просто). Биография — 1-2 строки: кто ты + зачем подписываться. Фото — чёткое, реальное лицо или тематическая картинка. <strong>Ссылка</strong> — если есть Telegram или YouTube, поставь.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Подготовь 10 видео ДО запуска</div>
+          <div class="step-desc">Первые 3–5 видео нового аккаунта алгоритм показывает активно, чтобы понять аудиторию. Если ты не успеваешь выпускать регулярно — аккаунт затухает. <strong>Перед стартом подготовь сток из 10 видео</strong> — так ты не попадёшь в "контентный кризис".</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Переведи аккаунт в личный (не профессиональный)</div>
+          <div class="step-desc">Исследования показывают: личный аккаунт получает <strong>больше показов из рекомендаций</strong>, чем профессиональный. На профессиональном — больший процент просмотров от подписчиков. Для старта с нуля — личный аккаунт выгоднее.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Изучи конкурентов в нише через поиск</div>
+          <div class="step-desc">Введи в поиск ключевые слова твоей ниши. Посмотри на топ-аккаунты: что они снимают, какая длина видео, какой крючок в начале, как оформлены описания. <strong>Не копируй — анализируй и делай лучше.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== S3: HOOKS ===== -->
+  <div class="section fade-in" id="hooks">
+    <div class="section-header">
+      <span class="section-chip chip-tt">03 · Хуки</span>
+      <h2 class="section-title">Хуки и структура видео</h2>
+    </div>
+
+    <p>Хук (hook, крючок) — это первые 1–3 секунды видео. <span class="hl-p">Это важнейший элемент любого ролика</span>. Если крючок не зацепил — зритель листает, алгоритм останавливает продвижение. Никакой монтаж, музыка и красивые переходы не спасут плохой хук.</p>
+
+    <div class="alert alert-info">
+      <div class="alert-label">💡 Принцип работы хука</div>
+      <p>Хороший хук создаёт <strong>"петлю любопытства"</strong> — человек хочет досмотреть, чтобы получить ответ или завершить историю. Лучшие хуки либо задают вопрос, либо показывают результат, либо вызывают эмоцию с первой секунды.</p>
+    </div>
+
+    <div class="hooks-grid">
+      <div class="hook-card" style="border-color:var(--tt-pink);">
+        <span class="hook-card-label" style="color:var(--tt-pink);">🎯 Вопрос-провокация</span>
+        <div class="hook-text">"Ты до сих пор делаешь это неправильно?"</div>
+        <div class="hook-why">Создаёт любопытство + лёгкое несогласие. Хочется досмотреть чтобы возразить или согласиться.</div>
+      </div>
+      <div class="hook-card" style="border-color:var(--tt-cyan);">
+        <span class="hook-card-label" style="color:var(--tt-cyan);">📊 Конкретное число</span>
+        <div class="hook-text">"3 ошибки, из-за которых ты не растёшь в TikTok"</div>
+        <div class="hook-why">Конкретика цифр = обещание чёткого ответа. Люди доверяют числам больше чем абстракциям.</div>
+      </div>
+      <div class="hook-card" style="border-color:var(--gold);">
+        <span class="hook-card-label" style="color:var(--gold);">💣 Результат с начала</span>
+        <div class="hook-text">"Я набрал 100 000 подписчиков за 30 дней — вот как"</div>
+        <div class="hook-why">Показываешь результат в начале — зритель хочет узнать путь. Обещание ценного опыта.</div>
+      </div>
+      <div class="hook-card" style="border-color:var(--green);">
+        <span class="hook-card-label" style="color:var(--green);">🤔 Контраст/парадокс</span>
+        <div class="hook-text">"Почему чем больше постишь — тем меньше просмотров?"</div>
+        <div class="hook-why">Нарушает ожидания. Мозг хочет разрешить парадокс — досматривает до конца.</div>
+      </div>
+      <div class="hook-card" style="border-color:var(--purple2);">
+        <span class="hook-card-label" style="color:var(--purple2);">⚡ Срочность/редкость</span>
+        <div class="hook-text">"Этот способ работает только пока алгоритм не знает о нём"</div>
+        <div class="hook-why">FOMO (страх упустить) — один из сильнейших триггеров. Работает в нишах продвижения, финансов.</div>
+      </div>
+      <div class="hook-card" style="border-color:var(--yt-red);">
+        <span class="hook-card-label" style="color:var(--yt-red);">🎭 Эмоция/история</span>
+        <div class="hook-text">"Меня чуть не уволили из-за этого видео..."</div>
+        <div class="hook-why">Истории вовлекают автоматически. Мозг хочет узнать развязку — смотрит до конца.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">✅ Идеальная структура короткого видео (15–60 сек)</div>
+      <p>
+        <strong>0–2 сек: Хук</strong> — вопрос/результат/парадокс. Никакого вступления, логотипов, "привет всем".<br>
+        <strong>2–10 сек: Обещание</strong> — "сейчас покажу / объясню / расскажу [конкретное]"<br>
+        <strong>10–50 сек: Мясо</strong> — полезное/развлекательное содержание. Темп — быстрый, без воды.<br>
+        <strong>50–60 сек: CTA</strong> — "подпишись чтобы не пропустить следующую часть" или открытый вопрос для комментариев.
+      </p>
+    </div>
+
+    <div class="alert alert-danger">
+      <div class="alert-label">❌ Хуки-клише которые уже не работают</div>
+      <p>
+        "Привет всем, я тут хотел рассказать..." — зритель листает до слова "привет"<br>
+        "Ты не поверишь..." / "Смотри до конца..." — стали клише, аудитория их игнорирует<br>
+        Долгое музыкальное вступление без слов — 80% пролистывает за первые 2 секунды<br>
+        "Сегодня я расскажу о..." — описание вместо действия = потеря внимания
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S4: HASHTAGS ===== -->
+  <div class="section fade-in" id="hashtags">
+    <div class="section-header">
+      <span class="section-chip chip-tt">04 · SEO</span>
+      <h2 class="section-title">Хэштеги, SEO и описание</h2>
+    </div>
+
+    <p>В 2026 году TikTok всё больше напоминает поисковик — пользователи вбивают запросы вместо того чтобы листать ленту. Это твой шанс: <span class="hl">правильное описание и хэштеги дают постоянный поток просмотров из поиска</span> даже на старые видео.</p>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">🎯 Стратегия хэштегов 3-5-2</div>
+      <p>
+        <strong>3 нишевых хэштега</strong> — точно по теме видео (например: #советыпомаркетингу #tiktokadvice #smm)<br>
+        <strong>5 средних хэштегов</strong> — более широкие, но релевантные (#продвижение #контентмейкер #блогинг)<br>
+        <strong>2 широких хэштега</strong> — для охвата (#viral #foryou или на русском)<br><br>
+        Итого: <strong>3–7 хэштегов</strong>. Больше 10 — не помогает. Нерелевантные хэштеги вредят: алгоритм показывает видео не той аудитории, получает низкое вовлечение и останавливает продвижение.
+      </p>
+    </div>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Тип хэштега</th>
+          <th>Пример</th>
+          <th>Охват</th>
+          <th>Конкуренция</th>
+          <th>Рекомендация</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Трендовые</strong></td>
+          <td style="font-family:var(--font-m);font-size:12px;">#fyp #viral #foryou</td>
+          <td><span class="tag-gold">Миллиарды</span></td>
+          <td><span class="tag-red">Огромная</span></td>
+          <td>1–2 шт. в каждом посте</td>
+        </tr>
+        <tr>
+          <td><strong>Нишевые</strong></td>
+          <td style="font-family:var(--font-m);font-size:12px;">#смм2026 #блогертипс</td>
+          <td><span class="tag-green">Миллионы</span></td>
+          <td><span class="tag-green">Низкая</span></td>
+          <td>Основа — 3–4 шт.</td>
+        </tr>
+        <tr>
+          <td><strong>Локальные</strong></td>
+          <td style="font-family:var(--font-m);font-size:12px;">#москва #казахстан #украина</td>
+          <td><span class="tag-muted">Региональный</span></td>
+          <td><span class="tag-green">Минимальная</span></td>
+          <td>Если аудитория в регионе</td>
+        </tr>
+        <tr>
+          <td><strong>Брендовые</strong></td>
+          <td style="font-family:var(--font-m);font-size:12px;">#НазваниеАккаунта</td>
+          <td><span class="tag-muted">Только ваши</span></td>
+          <td><span class="tag-green">Только вы</span></td>
+          <td>Создаёт узнаваемость</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-info">
+      <div class="alert-label">🔍 TikTok SEO — ключевые слова в тексте</div>
+      <p>
+        В 2026 году TikTok анализирует не только хэштеги, но и <strong>текст описания, субтитры и даже речь в видео</strong>. Алгоритм распознаёт слова и определяет тему. Что делать:<br><br>
+        1. Вставляй ключевые запросы в описание естественно ("Как набрать подписчиков в TikTok — вот 3 способа которые реально работают")<br>
+        2. Включи автоматические субтитры — TikTok читает их и индексирует<br>
+        3. Произноси ключевые слова вслух в видео<br>
+        4. Используй поиск TikTok: введи свою тему и посмотри какие запросы подсвечиваются
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S5: TIKTOK STRATEGY ===== -->
+  <div class="section fade-in" id="tiktok-strategy">
+    <div class="section-header">
+      <span class="section-chip chip-tt">05 · TikTok</span>
+      <h2 class="section-title">Рабочая стратегия TikTok 2026</h2>
+    </div>
+
+    <p>Это система, а не случайность. Блогеры, которые растут быстро, не просто "снимают видео" — они следуют <span class="hl">повторяемому процессу</span> каждую неделю.</p>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot">🎯</div>
+        <div>
+          <div class="t-title">Шаг 1: Анализ трендов (15 мин/день)</div>
+          <div class="t-desc">Каждое утро открывай вкладку "Обнаружить" / поиск TikTok. Смотри что в топе в твоей нише. Особенно ценно следить за зарубежными блогерами — тренды приходят из-за рубежа на 2–3 недели раньше. Кто снял тренд первым — получил все просмотры.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">🎬</div>
+        <div>
+          <div class="t-title">Шаг 2: Создание видео по формуле</div>
+          <div class="t-desc">Структура: <strong>Хук (2 сек) → Обещание (3 сек) → Содержание (20–40 сек) → CTA (3 сек)</strong>. Длина 15–30 секунд для максимальных досмотров. Используй трендовый звук — адаптируй его под свой контент, а не используй бездумно.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">⏰</div>
+        <div>
+          <div class="t-title">Шаг 3: Публикация в правильное время</div>
+          <div class="t-desc">Лучшее время — за 1–2 часа до пика активности твоей аудитории. Проверяй в TikTok Analytics когда твои зрители онлайн (открыто после 100+ подписчиков). Для русскоязычной аудитории — утром (8:00–9:00) и вечером (19:00–21:00). Для личных аккаунтов — пятница лучший день.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">💬</div>
+        <div>
+          <div class="t-title">Шаг 4: Первый час после публикации — критичен</div>
+          <div class="t-desc">После публикации <strong>первый час — решающий</strong>. Отвечай на все комментарии как можно быстрее. Каждый ответ — это активность, которую видит алгоритм. Попроси друзей поставить комментарии с вопросами — это запускает обсуждение и сигнализирует алгоритму о высокой вовлечённости.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">📊</div>
+        <div>
+          <div class="t-title">Шаг 5: Анализ через 48 часов</div>
+          <div class="t-desc">Через 2 дня смотришь в Analytics: процент досмотров, источники трафика (из "Для вас" — главный показатель), прирост подписчиков. Видео с досмотрами 70%+ — повторяй формат. Досмотры 30%- — переделывай крючок. <strong>Каждый провальный ролик — урок, каждый успешный — шаблон.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">💰 Тренды 2026 которые набирают миллионы просмотров</div>
+      <p>
+        <strong>HopeCore</strong> — контент про надежду, ментальное здоровье, самотрансформацию (#hopecore #selfcare)<br>
+        <strong>BehindTheScenes</strong> — закулисье, ошибки, "настоящая жизнь" без глянца<br>
+        <strong>POV-формат</strong> — ты от первого лица в ситуации, зритель — участник<br>
+        <strong>#TikTokMadeMeBuyIt</strong> — обзоры товаров, которые хочется купить<br>
+        <strong>Микро-обучение</strong> — "1 факт за 15 секунд", "1 лайфхак в день"<br>
+        <strong>GRWM (Get Ready With Me)</strong> — сборы, процессы, ритуалы<br>
+        <strong>Subculture-контент</strong> — #booktok #foodtok #fitnesstok — узкие ниши с горячей аудиторией
+      </p>
+    </div>
+
+    <div class="alert alert-purple">
+      <div class="alert-label">🔥 Фишка с "каруселями" (фото-слайды)</div>
+      <p>В 2026 году карусели (фото-слайды) в TikTok — <strong>малоиспользуемый формат с высоким охватом</strong>. Конкуренция меньше, чем у видео, а алгоритм активно тестирует этот формат. Сделай полезную инструкцию или чек-лист в виде слайдов — это быстро и часто залетает лучше чем видео.</p>
+    </div>
+  </div>
+
+  <!-- ===== S6: SHORTS SECRET ===== -->
+  <div class="section fade-in" id="shorts-secret">
+    <div class="section-header">
+      <span class="section-chip chip-yt">06 · Shorts</span>
+      <h2 class="section-title">YouTube Shorts — секретный метод бесплатного продвижения</h2>
+    </div>
+
+    <p>YouTube Shorts — это отдельная экосистема внутри YouTube с <span class="hl-p">отдельным алгоритмом</span>. Пока конкуренция здесь значительно ниже чем в TikTok, а охваты нередко выше. Это золотая жила 2026 года.</p>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+      <div class="g-card" style="border-top:none;border:1px solid rgba(255,0,0,0.3);">
+        <span class="g-card-icon">📈</span>
+        <div class="g-card-title">Рост платформы</div>
+        <div class="g-card-val" style="color:var(--yt-red);">50M</div>
+        <div class="g-card-desc">просмотров в день на Shorts — против 30M год назад</div>
+      </div>
+      <div class="g-card" style="border-top:none;border:1px solid rgba(0,208,132,0.3);">
+        <span class="g-card-icon">🏆</span>
+        <div class="g-card-title">Конкуренция</div>
+        <div class="g-card-val" style="color:var(--green);">Низкая</div>
+        <div class="g-card-desc">На платформе до сих пор очень мало авторов в большинстве ниш</div>
+      </div>
+      <div class="g-card" style="border-top:none;border:1px solid rgba(255,215,0,0.3);">
+        <span class="g-card-icon">⏱️</span>
+        <div class="g-card-title">Максимальная длина</div>
+        <div class="g-card-val" style="color:var(--gold2);">3 мин</div>
+        <div class="g-card-desc">С 2024 года Shorts можно до 180 секунд — больше пространства для контента</div>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">🚀 Секретный метод: переплавка контента</div>
+      <p>
+        <strong>Самый простой способ расти в Shorts — переплавлять контент с TikTok.</strong><br><br>
+        1. Снимаешь видео для TikTok<br>
+        2. Загружаешь то же видео на YouTube Shorts (обяательно — без водяного знака TikTok!)<br>
+        3. Меняешь заголовок и хэштеги под YouTube-поиск<br>
+        4. Одно усилие — два канала — двойные просмотры<br><br>
+        <strong>Важно:</strong> YouTube понижает в выдаче видео с водяным знаком TikTok. Сохраняй видео без знака или используй редактор для удаления.
+      </p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-block">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Снимай Shorts специально — не обрезай длинные видео</div>
+          <div class="step-desc">У коротких видео своя логика и темп. Зритель Shorts ожидает быстрое начало и чёткую подачу. Вырезанные куски из длинных роликов выглядят скучно и набирают мало просмотров.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Делай видео "зацикленными" (loop)</div>
+          <div class="step-desc">Идеальный Shorts — когда зритель не замечает где конец, и смотрит его снова. Конец должен быть резким или возвращаться к началу. Повторные просмотры — мощнейший сигнал для алгоритма YouTube.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Добавляй субтитры — это удерживает внимание</div>
+          <div class="step-desc">YouTube официально рекомендует субтитры в Shorts. Текст на экране удерживает внимание, даже когда смотрят без звука. Алгоритм не учитывает лайки и комментарии так же как TikTok — здесь важнее всего <strong>удержание и повторные просмотры</strong>.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Оптимизируй заголовок под поиск YouTube</div>
+          <div class="step-desc">В отличие от TikTok, YouTube — это прежде всего поисковик. Заголовок Shorts должен содержать <strong>конкретный поисковый запрос</strong>. Пример: "Как быстро выучить английский — 3 метода" вместо "Учим английский ✨". Конкретность бьёт креатив в YouTube-поиске.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== S7: YOUTUBE CHANNEL ===== -->
+  <div class="section fade-in" id="youtube-channel">
+    <div class="section-header">
+      <span class="section-chip chip-yt">07 · YouTube</span>
+      <h2 class="section-title">Рост основного YouTube-канала без вложений</h2>
+    </div>
+
+    <p>В 2026 году YouTube работает как TikTok: <span class="hl">подписчики не решают — решает релевантность</span>. У канала с 100 подписчиками может быть видео на 500к просмотров, если оно попало в нужную аудиторию.</p>
+
+    <div class="alert alert-info">
+      <div class="alert-label">ℹ️ Ключевое изменение 2026</div>
+      <p>Только 1–3% подписчиков получают уведомления о новых видео. YouTube стал показывать контент не по подпискам, а по интересам пользователя. Это означает: <strong>каждое видео — это самостоятельный продукт, который может найти свою аудиторию независимо от размера канала.</strong></p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="g-card">
+        <span class="g-card-icon">🖼️</span>
+        <div class="g-card-title">CTR превью</div>
+        <div class="g-card-val" style="color:var(--tt-pink);">6–10%</div>
+        <div class="g-card-desc">Средний хороший CTR. Ниже 3% — меняй превью. Лицо + яркий элемент + большой текст</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">⏳</span>
+        <div class="g-card-title">Удержание аудитории</div>
+        <div class="g-card-val" style="color:var(--tt-cyan);">50%+</div>
+        <div class="g-card-desc">Если 50% зрителей смотрят больше половины видео — отличный результат для алгоритма</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">📝</span>
+        <div class="g-card-title">Длина видео</div>
+        <div class="g-card-val" style="color:var(--green);">8–15 мин</div>
+        <div class="g-card-desc">Оптимальная длина для удержания и монетизации. Длиннее — только если реально нужно</div>
+      </div>
+      <div class="g-card">
+        <span class="g-card-icon">📅</span>
+        <div class="g-card-title">Частота</div>
+        <div class="g-card-val" style="color:var(--gold2);">1–2/нед</div>
+        <div class="g-card-desc">Регулярность важнее количества. Алгоритм продвигает стабильных авторов</div>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">🔑 Связка TikTok → Shorts → YouTube-канал</div>
+      <p>
+        Это система, которую используют умные блогеры:<br><br>
+        <strong>TikTok</strong> — набираешь аудиторию на коротком контенте. В описании: "Полная версия на YouTube"<br>
+        <strong>YouTube Shorts</strong> — дублируешь лучшие TikTok-ролики (без водяного знака). Тянет органику из YouTube-поиска<br>
+        <strong>YouTube-канал</strong> — длинные версии, разборы, глубина. Люди приходят из TikTok/Shorts<br><br>
+        Одно усилие — три канала. Аудитория с TikTok конвертируется в подписчиков YouTube.
+      </p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-block">
+        <div class="step-num">★</div>
+        <div>
+          <div class="step-title">Метод "Перезалива": тест через Shorts → длинное видео</div>
+          <div class="step-desc">Опубликуй ту же тему сначала как Shorts. Посмотри реакцию — если залетело, сними длинную версию. Это бесплатный A/B тест перед созданием большого видео. Ресурсы тратишь только на темы которые уже доказали свою ценность.</div>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-num">★</div>
+        <div>
+          <div class="step-title">SEO заголовков: как попасть в поиск YouTube</div>
+          <div class="step-desc">Введи свою тему в поиск YouTube — посмотри какие подсказки появляются. Это реальные запросы реальных людей. Построй заголовок вокруг одного из них. Пример: запрос "как набрать подписчиков" → заголовок "Как набрать первые 1000 подписчиков на YouTube — честный метод 2026".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== S8: CONTENT PLAN ===== -->
+  <div class="section fade-in" id="content-plan">
+    <div class="section-header">
+      <span class="section-chip chip-all">08 · План</span>
+      <h2 class="section-title">Контент-план на 30 дней с нуля</h2>
+    </div>
+
+    <p>Это конкретный план действий для старта. Следуй ему и через 30 дней у тебя будет работающий аккаунт, первые данные и понимание своей аудитории.</p>
+
+    <div class="alert alert-info">
+      <div class="alert-label">📋 Неделя 1 — Тест и анализ (Дни 1–7)</div>
+      <p>
+        <strong>Задача:</strong> Снять 7–10 разных видео в нише и понять что заходит.<br><br>
+        Пн–Вс: 1 видео/день. Каждый день — другой формат: обучение, история, лайфхак, список, реакция, POV, GRWM.<br>
+        Длина: 15–30 секунд. Без излишнего монтажа — тестируешь идеи, а не продакшн.<br>
+        В пятницу: смотришь статистику. Какое видео набрало больше всего досмотров? Это и есть твой формат.
+      </p>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">📋 Неделя 2 — Удвоение победителей (Дни 8–14)</div>
+      <p>
+        <strong>Задача:</strong> Снять 7 видео в формате который сработал на неделе 1.<br><br>
+        Повторяй структуру победившего видео, но с другими темами/примерами. Начни использовать трендовые звуки.<br>
+        Добавь хэштеги по стратегии 3-5-2. Загружай то же видео на YouTube Shorts (без водяного знака).
+      </p>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">📋 Неделя 3–4 — Система (Дни 15–30)</div>
+      <p>
+        <strong>Задача:</strong> Выработать устойчивый ритм и начать строить аудиторию.<br><br>
+        Создай рубрики — например, "советы по понедельникам", "кейс недели по пятницам". Рубрики создают привычку у зрителей возвращаться.<br>
+        Начни взаимодействовать с аудиторией: отвечай на комментарии, задавай вопросы в описании.<br>
+        Один раз попробуй коллаборацию с блогером из смежной ниши — взаимная реклама без денег.
+      </p>
+    </div>
+
+    <div class="formula">
+      30 дней = 30 видео = первые данные = понимание что работает = система роста
+    </div>
+  </div>
+
+  <!-- ===== S9: MISTAKES ===== -->
+  <div class="section fade-in" id="mistakes">
+    <div class="section-header">
+      <span class="section-chip chip-all">09 · Ошибки</span>
+      <h2 class="section-title">Подводные камни и частые ошибки</h2>
+    </div>
+
+    <p>Это то, на чём сгорают 90% начинающих. Изучи каждый пункт — это сэкономит месяцы работы.</p>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Гонишься за трендами без своей ниши.</strong> Тренд работает если он органично вписывается в твой контент. Используешь тренд ради тренда — алгоритм показывает видео широкой аудитории, получает низкую вовлечённость от незаинтересованных людей и останавливает рост.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Постишь нерегулярно.</strong> Неделю каждый день, потом пауза на 2 недели — это убивает аккаунт. Алгоритм перестаёт продвигать авторов с нестабильной активностью. Лучше 3 видео в неделю стабильно, чем 10 за неделю и потом ничего.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Удаляешь видео с малым количеством просмотров.</strong> Алгоритм тестирует видео неделями. Часто ролик начинает набирать просмотры через 2–3 недели после публикации, когда попадает в нужную аудиторию. Никогда не удаляй — только скрывай если совсем стыдно.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Копируешь чужие видео дословно.</strong> TikTok в 2026 году умеет определять дублированный контент и снижает охваты. Берёшь чужую идею — адаптируй формат, добавляй свою точку зрения, меняй подачу.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Ставишь нерелевантные хэштеги.</strong> #viral #foryou без контекстных хэштегов = алгоритм не понимает аудиторию → показывает всем → получает плохую реакцию → останавливает рост. Нишевые хэштеги важнее трендовых.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Ждёшь вирусного видео — и перестаёшь снимать.</strong> Большинство топ-блогеров имели 50–100 "провальных" видео до первого вирусного. Рост нелинейный: долго ничего, потом резко вверх. Остановиться на видео 30 — значит не дойти до видео 40 которое могло залететь.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Заливаешь TikTok-видео на YouTube Shorts с водяным знаком.</strong> YouTube официально понижает такой контент в выдаче. Всегда сохраняй видео без водяного знака TikTok через настройки или редактор.</div>
+      </li>
+      <li>
+        <div class="check-ico ck-no">✕</div>
+        <div><strong>Игнорируешь аналитику.</strong> Без данных ты работаешь вслепую. После каждых 10 видео трать 20 минут на анализ: что смотрят дольше, откуда трафик, кто твоя аудитория. Системный подход бьёт интуицию.</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ===== S10: SECRETS ===== -->
+  <div class="section fade-in" id="secrets">
+    <div class="section-header">
+      <span class="section-chip chip-secrets">10 · Секреты</span>
+      <h2 class="section-title">Секретные фишки топ-блогеров</h2>
+    </div>
+
+    <p>Это реальные приёмы, которые используют авторы с миллионными аудиториями и о которых редко говорят публично.</p>
+
+    <div class="secrets-grid">
+      <div class="secret-card">
+        <div class="secret-num">Фишка #1</div>
+        <div class="secret-title">Комментарий под своим видео сразу после публикации</div>
+        <div class="secret-text">Опубликовал видео? Сразу напиши умный или интригующий комментарий от своего же аккаунта. Это запускает активность. Первый комментарий провоцирует ответы — алгоритм видит обсуждение и расширяет охваты.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #2</div>
+        <div class="secret-title">Незаконченный список как инструмент вовлечённости</div>
+        <div class="secret-text">Сделай видео "5 способов X... но номер 3 — в комментариях". Люди массово пишут, алгоритм видит высокую вовлечённость и резко увеличивает охваты. Этот приём называют "comment bait".</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #3</div>
+        <div class="secret-title">Серии видео — не разовые ролики</div>
+        <div class="secret-text">"День 1 из 30...", "Часть 1...", "Продолжение в следующем видео". Сериальный формат создаёт привычку возвращаться. Люди подписываются чтобы увидеть продолжение — органический рост подписчиков.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #4</div>
+        <div class="secret-title">Взаимодействуй с большими авторами в нише</div>
+        <div class="secret-text">Оставляй умные, ценные комментарии под видео топ-блогеров своей ниши. Их аудитория видит твой комментарий и переходит в профиль. Бесплатный трафик от чужой аудитории.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #5</div>
+        <div class="secret-title">Оптимальный звук — из раздела "Trending" с 500–1000 видео</div>
+        <div class="secret-text">Трендовые звуки с миллиардами использований — слишком высокая конкуренция. Звуки только-только набирающие популярность (500–5000 видео) — золотая середина. Ты попадаешь в тренд до его пика.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #6</div>
+        <div class="secret-title">Зарубежный контент — источник трендов на 2–3 недели раньше</div>
+        <div class="secret-text">Настрой TikTok на просмотр англоязычного контента (смени язык в настройках). Смотри что залетает у западных авторов. Адаптируй это для русскоязычной аудитории — ты будешь первым в нише.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #7</div>
+        <div class="secret-title">"Перезагрузка" видео через ответ в комментарии</div>
+        <div class="secret-text">Если видео перестало набирать просмотры — ответь на какой-нибудь комментарий новым видео (функция "Reply with video" в TikTok). Это перезапускает ролик в алгоритме и часто даёт второй виток просмотров.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #8</div>
+        <div class="secret-title">Публикуй когда конкуренты спят</div>
+        <div class="secret-text">Большинство авторов публикуют утром и вечером в прайм-тайм. Ночная публикация (02:00–04:00) — меньше конкуренция, выше шанс попасть в топ раздела. Потом утром аудитория находит твоё видео в топе.</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #9</div>
+        <div class="secret-title">Горячие ниши с денежной аудиторией</div>
+        <div class="secret-text">Финансы, инвестиции, здоровье, образование, карьера — аудитория этих ниш платежеспособна и активна. Рекламодатели платят больше. Если хочешь монетизацию — выбирай нишу с деньгами, а не "всё подряд".</div>
+      </div>
+      <div class="secret-card">
+        <div class="secret-num">Фишка #10</div>
+        <div class="secret-title">Заканчивай видео на эмоциональной точке, не на логической</div>
+        <div class="secret-text">Видео оборванное на интересном месте — смотрят повторно, потому что мозг хочет "закрыть гештальт". Повторные просмотры = мощнейший сигнал для обоих алгоритмов. Уходи в конце видео с вопросом или незаконченной мыслью.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-purple">
+      <div class="alert-label">🌟 Финальная истина 2026</div>
+      <p>
+        TikTok в 2026 году официально заявил: <strong>"Побеждают бренды и авторы, которые честны, создают настоящую ценность и трогают эмоции"</strong>. Люди устали от глянца — хотят реального контента. Закулисье, ошибки, настоящие реакции, смешные моменты.<br><br>
+        Алгоритм — инструмент. Но главный ресурс — это <strong>твой уникальный голос и точка зрения</strong>. Два блогера с одинаковой нишей могут расти по-разному — тот, кто искреннее, растёт быстрее.
+      </p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="guide-footer">
+  <div class="footer-logo">АКТИВ НА МАКСИМУМ 🚀</div>
+  <p style="font-family:var(--font-m);font-size:11px;color:var(--muted);margin-top:6px;">TikTok · YouTube Shorts · YouTube · 2026</p>
+  <p style="font-family:var(--font-m);font-size:11px;color:var(--muted);margin-top:3px;">Алгоритмы · Хуки · Стратегия · Секреты · 0₽ бюджет</p>
+  <div class="hero-pills" style="justify-content:center;margin-top:1.25rem;">
+    <span class="pill pill-tt">🎵 TikTok стратегия</span>
+    <span class="pill pill-yt">▶ YouTube Shorts</span>
+    <span class="pill pill-g">⚡ 47 фишек</span>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll', () => {
+  const p = Math.min(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100, 100);
+  document.getElementById('readingBar').style.width = p + '%';
+});
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);} }), {threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
